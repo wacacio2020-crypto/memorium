@@ -41,3 +41,4 @@ flutter run -d chrome --dart-define=GOOGLE_WEB_CLIENT_ID=SEU_ID
 ```
 
 As pastas `android/`, `windows/` e `web/` são geradas pelo script e não ficam no repositório.
+
