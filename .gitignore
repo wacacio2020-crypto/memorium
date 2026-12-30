@@ -1,0 +1,16 @@
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+*.jks
+key.properties
+.env
+dist/
+android/
+windows/
+web/
+ios/
+macos/
+linux/
+test/
