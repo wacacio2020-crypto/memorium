@@ -44,7 +44,9 @@ if [[ "$PLATFORMS" == *windows* ]]; then
   # MSVC 14.52 (VS2026, runner windows-latest atual) recusa /await +
   # <experimental/coroutine> (STL1011), que o local_auth_windows ainda usa.
   if ! grep -q "_SILENCE_EXPERIMENTAL_COROUTINE" windows/CMakeLists.txt; then
-    printf '\nadd_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)\n' >> windows/CMakeLists.txt
+    # Precisa entrar ANTES do include(flutter/generated_plugins.cmake),
+    # senao os alvos dos plugins ja foram criados sem a definicao.
+    sed -i 's|^cmake_policy(.*|&\nadd_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)|' windows/CMakeLists.txt
   fi
 fi
 
