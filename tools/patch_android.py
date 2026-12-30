@@ -21,6 +21,26 @@ if gradle_kts.exists():
 '''
         s = s.replace("    buildTypes {", block + "    buildTypes {", 1)
         s = s.replace('signingConfigs.getByName("debug")', 'signingConfigs.getByName("release")')
+    if "lintVital" not in s:
+        # O lint do AGP 9.3 quebra por dentro no assembleRelease
+        # (stacktrace interno, LINT_PRINT_STACKTRACE) e derruba o APK,
+        # mesmo sem apontar erro no app. checkReleaseBuilds=false sozinho
+        # nao impede a tarefa lintVital de rodar e quebrar; por isso ela
+        # e desligada aqui. O flutter analyze continua valendo no Dart.
+        s += '''
+android {
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}
+
+tasks.configureEach {
+    if (name.startsWith("lintVital")) {
+        enabled = false
+    }
+}
+'''
     gradle_kts.write_text(s)
 elif gradle_groovy.exists():
     s = gradle_groovy.read_text()
