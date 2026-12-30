@@ -40,6 +40,16 @@ tasks.configureEach {
         enabled = false
     }
 }
+
+// APK mais leve: sem a biblioteca x86_64 (so serve para emulador);
+// celulares reais usam arm64-v8a / armeabi-v7a.
+android {
+    defaultConfig {
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
+    }
+}
 '''
     gradle_kts.write_text(s)
 elif gradle_groovy.exists():

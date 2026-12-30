@@ -14,7 +14,8 @@ OutputDir=..\dist
 OutputBaseFilename=Memorium-Setup
 SetupIconFile=..\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\memorium.exe
-Compression=lzma2
+Compression=lzma2/ultra64
+InternalCompressLevel=ultra
 SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
@@ -30,7 +31,7 @@ Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortugue
 Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; GroupDescription: "Atalhos:"
 
 [Files]
-Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Excludes: "*.pdb,*.exp,*.lib,*.ilk"; Flags: recursesubdirs ignoreversion
 
 [Icons]
 Name: "{group}\Memorium"; Filename: "{app}\memorium.exe"
