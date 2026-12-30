@@ -1,0 +1,57 @@
+name: memorium
+description: Memorium - notas com sincronizacao Google, anexos no Drive e bloqueio por PIN/biometria.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  google_sign_in: ^6.2.2
+  extension_google_sign_in_as_googleapis_auth: ^2.0.12
+  googleapis: ^13.2.0
+  googleapis_auth: ^1.6.0
+  http: ^1.2.2
+  url_launcher: ^6.3.1
+  file_picker: ^13.6.3
+  local_auth: ^3.0.4
+  flutter_secure_storage: ^11.2.0
+  cryptography: ^2.7.0
+  sembast: ^3.8.0
+  sembast_web: ^2.4.0
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  uuid: ^4.5.1
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/icon.png
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#070A18"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  min_sdk_android: 23
+  web:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    background_color: "#070A18"
+    theme_color: "#070A18"
+  windows:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 256

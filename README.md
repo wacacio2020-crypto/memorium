@@ -1,28 +1,44 @@
-# Memorium (React)
+# Memorium
 
-Aplicativo de notas no estilo UpNote reescrito em **React + TypeScript + Vite + Tailwind CSS**, preservando o visual **Moderno 1** (fundo `#070A18`, painéis translúcidos `#151827` e destaques índigo `#6366F1` → ciano `#22D3EE`) e as funcionalidades do projeto Flutter original.
+Aplicativo de notas no estilo UpNote, em **branco e azul**, para **Web (PWA)**, **Android (APK)** e **Windows 11 (instalador .exe)**, com um único código Flutter.
 
 ## Recursos
 
-- **Layout responsivo de três painéis**: barra lateral (`Sidebar`), lista de notas (`NoteList`) e editor (`EditorPane`), com drawer e modo mobile.
-- **Cadernos coloridos, tags, favoritas, Hoje, lixeira e busca**.
-- **Editor Markdown** com barra de formatação (`B`, `I`, `S`, `H1`, `H2`, lista, checklist, destaque, código), auto-salvamento e modo **Visualizar** com checklists interativos.
-- **Persistência offline** em **IndexedDB** (`memorium.db`), mantendo o mesmo schema JSON do Flutter.
-- **Sincronização com Google Drive** (`appDataFolder`) e **anexos grandes** com upload resumível na pasta `Memorium` via Google Drive REST API v3.
-- **Bloqueio por PIN de 6 dígitos** com **PBKDF2 (HMAC-SHA256, 100.000 iterações)** via Web Crypto API, limite de tentativas e bloqueio automático ao alternar abas.
+- Layout de três painéis: barra lateral, lista de notas e editor.
+- Cadernos coloridos, tags, favoritas, lixeira, busca e checklist.
+- Editor com formatação (negrito, itálico, títulos, listas, checklist, destaque) e modo Visualizar.
+- **Sincronização pelo Google**: notas, cadernos e anexos viajam pelo seu Google Drive (pasta oculta do app), sem servidor próprio.
+- **Anexos grandes** enviados ao Google Drive com upload resumível (pasta `Memorium`).
+- **Bloqueio por PIN** (PBKDF2) e **biometria** (Android e Windows Hello).
+- Funciona offline; sincroniza quando houver conexão.
 
-## Configuração (opcional)
+## Tudo no GitHub
 
-Para habilitar o login Google e a sincronização/anexos no Drive:
+O workflow `.github/workflows/build.yml` faz, a cada push na `main`:
 
-1. Siga [docs/CONFIGURAR_GOOGLE.md](docs/CONFIGURAR_GOOGLE.md) para criar um Client ID OAuth 2.0 Web.
-2. Copie `.env.example` para `.env` e preencha `VITE_GOOGLE_WEB_CLIENT_ID`.
+| Saída | Onde aparece |
+|---|---|
+| Web | GitHub Pages |
+| APK | Artefato `Memorium-android-apk` |
+| Instalador Windows | Artefato `Memorium-windows-setup` |
+
+Ao criar uma tag (`git tag v1.0.0 && git push --tags`), o APK e o `Memorium-Setup.exe` são anexados a uma **Release**.
+
+## Como começar
+
+1. Siga [docs/CONFIGURAR_GOOGLE.md](docs/CONFIGURAR_GOOGLE.md) (Google Cloud, 10 minutos).
+2. Cadastre os *secrets* no GitHub.
+3. Em **Settings → Pages**, escolha **GitHub Actions** como fonte.
+4. Faça push na `main`.
 
 ## Rodar localmente
 
 ```bash
-npm install
-npm run dev
+bash tools/prepare_platforms.sh web
+flutter pub get
+dart run flutter_launcher_icons
+flutter run -d chrome --dart-define=GOOGLE_WEB_CLIENT_ID=SEU_ID
 ```
 
-O servidor inicia em `http://0.0.0.0:3000`.
+As pastas `android/`, `windows/` e `web/` são geradas pelo script e não ficam no repositório.
+
