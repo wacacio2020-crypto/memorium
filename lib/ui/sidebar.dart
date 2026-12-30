@@ -204,7 +204,7 @@ class Sidebar extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: P.panel,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: P.line),
       ),

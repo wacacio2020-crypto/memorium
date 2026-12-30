@@ -159,13 +159,13 @@ class NoteList extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
           decoration: BoxDecoration(
-            color: active ? Colors.white : Colors.transparent,
+            color: active ? P.panel : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: active ? P.blueLine : Colors.transparent),
             boxShadow: active
                 ? const [
                     BoxShadow(
-                        color: Color(0x142F6BFF),
+                        color: Color(0x246366F1),
                         blurRadius: 14,
                         offset: Offset(0, 4))
                   ]

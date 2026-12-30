@@ -76,7 +76,7 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: P.bg,
         scrolledUnderElevation: 0,
         title: Text('Configurações',
             style: serif.copyWith(
@@ -218,7 +218,7 @@ class SettingsPage extends StatelessWidget {
 
   Widget _card(List<Widget> children) => Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: P.panel,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: P.line),
         ),

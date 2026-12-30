@@ -102,7 +102,7 @@ class _HomePageState extends State<HomePage> {
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: P.bg,
           scrolledUnderElevation: 0,
         ),
         body: EditorPane(key: ValueKey(n.id), c: c, note: n),

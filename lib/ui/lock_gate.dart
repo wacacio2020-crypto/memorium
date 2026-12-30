@@ -69,7 +69,7 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
             if (lock.locked)
               Positioned.fill(
                 child: Material(
-                  color: Colors.white,
+                  color: P.bg,
                   child: Center(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.all(24),

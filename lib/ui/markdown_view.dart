@@ -85,7 +85,7 @@ class MarkdownView extends StatelessWidget {
                 width: 18,
                 height: 18,
                 decoration: BoxDecoration(
-                  color: done ? P.blue : Colors.white,
+                  color: done ? P.blue : P.panel,
                   borderRadius: BorderRadius.circular(5),
                   border: Border.all(color: done ? P.blue : P.faint, width: 1.5),
                 ),

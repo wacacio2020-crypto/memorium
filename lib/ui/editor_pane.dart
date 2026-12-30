@@ -257,7 +257,7 @@ class _EditorPaneState extends State<EditorPane> {
                       ActionChip(
                         label: const Text('+ tag',
                             style: TextStyle(fontSize: 11, color: P.muted)),
-                        backgroundColor: Colors.white,
+                        backgroundColor: P.panel,
                         side: const BorderSide(color: P.line),
                         onPressed: _addTag,
                       ),
@@ -506,7 +506,7 @@ class _EditorPaneState extends State<EditorPane> {
       width: 330,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: P.panel,
         border: Border.all(color: P.line),
         borderRadius: BorderRadius.circular(12),
       ),

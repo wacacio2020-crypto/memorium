@@ -1,21 +1,32 @@
 import 'package:flutter/material.dart';
 
+/// Identidade Memorium (ícone "Moderno 1"): fundo quase preto, painéis de
+/// vidro translúcido e gradiente índigo -> ciano nos destaques.
 class P {
-  static const blue = Color(0xFF2F6BFF);
-  static const blueDark = Color(0xFF1F54E0);
-  static const blueSoft = Color(0xFFEAF1FF);
-  static const blueLine = Color(0xFFCFE0FF);
-  static const ink = Color(0xFF16213A);
-  static const body = Color(0xFF3B4558);
-  static const muted = Color(0xFF7A8499);
-  static const faint = Color(0xFFA9B1C2);
-  static const line = Color(0xFFE6EAF2);
-  static const sidebar = Color(0xFFF6F8FC);
-  static const list = Color(0xFFFBFCFE);
+  static const blue = Color(0xFF6366F1); // índigo
+  static const cyan = Color(0xFF22D3EE); // ciano
+  static const blueDark = Color(0xFFA5B4FC); // índigo claro (texto sobre escuro)
+  static const blueSoft = Color(0xFF1E1B4B); // índigo profundo translúcido
+  static const blueLine = Color(0xFF3730A3);
+  static const ink = Color(0xFFF4F6FF);
+  static const body = Color(0xFFC7CBDD);
+  static const muted = Color(0xFF9AA3B8);
+  static const faint = Color(0xFF6B7288);
+  static const line = Color(0xFF23263A);
+  static const bg = Color(0xFF070A18); // quase preto azulado
+  static const sidebar = Color(0xFF0B0D1A);
+  static const list = Color(0xFF0E101E);
+  static const panel = Color(0xFF151827); // vidro sobre o fundo
   static const white = Colors.white;
-  static const green = Color(0xFF1E9E72);
-  static const red = Color(0xFFD64545);
-  static const star = Color(0xFFF5B301);
+  static const green = Color(0xFF34D399);
+  static const red = Color(0xFFF87171);
+  static const star = Color(0xFFFBBF24);
+
+  static const gradient = LinearGradient(
+    colors: [blue, cyan],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 }
 
 const serif = TextStyle(
@@ -27,18 +38,30 @@ ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: P.blue,
     primary: P.blue,
-    surface: Colors.white,
-    brightness: Brightness.light,
+    secondary: P.cyan,
+    surface: P.panel,
+    brightness: Brightness.dark,
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: Colors.white,
+    scaffoldBackgroundColor: P.bg,
+    canvasColor: P.bg,
     dividerColor: P.line,
     splashFactory: InkRipple.splashFactory,
     textTheme: const TextTheme(
       bodyMedium: TextStyle(color: P.body, fontSize: 14, height: 1.5),
+      bodyLarge: TextStyle(color: P.body),
+      titleLarge: TextStyle(color: P.ink),
+      titleMedium: TextStyle(color: P.ink),
     ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: P.bg,
+      foregroundColor: P.ink,
+      scrolledUnderElevation: 0,
+    ),
+    dialogTheme: const DialogThemeData(backgroundColor: P.panel),
+    popupMenuTheme: const PopupMenuThemeData(color: P.panel),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: P.blue,
@@ -50,7 +73,8 @@ ThemeData buildTheme() {
     inputDecorationTheme: InputDecorationTheme(
       isDense: true,
       filled: true,
-      fillColor: P.sidebar,
+      fillColor: P.panel,
+      hintStyle: const TextStyle(color: P.faint),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide.none,
