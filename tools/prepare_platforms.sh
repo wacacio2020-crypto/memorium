@@ -2,7 +2,12 @@
 # Gera as pastas de plataforma (android/windows/web) e aplica os ajustes do Memorium.
 set -euo pipefail
 
-PLATFORMS="${1:-web,android,windows}"
+# Sempre gera as três plataformas, mesmo quando o job pede só uma:
+# a configuração de ícones do pubspec.yaml cobre android/web/windows e o
+# flutter_launcher_icons quebra com PathNotFoundException
+# (android/app/src/main/AndroidManifest.xml) se a pasta android/ não existir.
+# Foi isso que derrubou os jobs web e windows no GitHub Actions.
+PLATFORMS="web,android,windows"
 
 flutter create . --project-name memorium --org app.memorium \
   --description "Memorium - notas sincronizadas com o Google" \
@@ -26,7 +31,12 @@ import io.flutter.embedding.android.FlutterFragmentActivity
 class MainActivity : FlutterFragmentActivity()
 EOF
 
-  python3 tools/patch_android.py
+  # No job windows o comando pode ser só "python"; nos jobs Linux, python3.
+  if command -v python3 >/dev/null 2>&1; then
+    python3 tools/patch_android.py
+  else
+    python tools/patch_android.py
+  fi
 fi
 
 if [[ "$PLATFORMS" == *windows* ]]; then
