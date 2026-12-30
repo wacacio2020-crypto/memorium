@@ -1,0 +1,5 @@
+{
+  "name": "Memorium",
+  "description": "Aplicativo de notas no estilo UpNote com cadernos coloridos, tags, favoritas, lixeira, checklist, editor Markdown, sincronização com Google Drive, anexos grandes e bloqueio por PIN.",
+  "requestFramePermissions": []
+}
