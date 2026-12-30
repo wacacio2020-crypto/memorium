@@ -126,10 +126,9 @@ class _EditorPaneState extends State<EditorPane> {
           content: Text('Entre com o Google para anexar arquivos ao Drive.')));
       return;
     }
-    final res = await FilePicker.platform
-        .pickFiles(withReadStream: true, withData: false);
-    if (res == null || res.files.isEmpty) return;
-    final file = res.files.first;
+    final files = await FilePicker.pickFiles();
+    if (files.isEmpty) return;
+    final file = files.first;
     setState(() {
       _uploading = file.name;
       _progress = 0;

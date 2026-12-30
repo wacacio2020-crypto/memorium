@@ -103,7 +103,7 @@ class LockService extends ChangeNotifier {
     try {
       final ok = await _auth.authenticate(
         localizedReason: 'Desbloqueie o Memorium',
-        options: const AuthenticationOptions(stickyAuth: true),
+        persistAcrossBackgrounding: true,
       );
       if (ok) {
         locked = false;
@@ -119,7 +119,7 @@ class LockService extends ChangeNotifier {
     try {
       return await _auth.authenticate(
         localizedReason: 'Ative o desbloqueio biometrico',
-        options: const AuthenticationOptions(stickyAuth: true),
+        persistAcrossBackgrounding: true,
       );
     } catch (_) {
       return false;

@@ -63,11 +63,8 @@ class AttachmentService {
     PlatformFile file, {
     void Function(double progress)? onProgress,
   }) async {
-    final source = file.readStream;
-    if (source == null) {
-      throw StateError('Nao foi possivel ler o arquivo selecionado.');
-    }
-    final total = file.size;
+    final source = file.readAsByteStream();
+    final total = file.lengthSync() ?? await file.length() ?? 0;
     var sent = 0;
     final stream = source.map((chunk) {
       sent += chunk.length;
