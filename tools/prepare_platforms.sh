@@ -41,6 +41,11 @@ fi
 
 if [[ "$PLATFORMS" == *windows* ]]; then
   sed -i 's/L"memorium"/L"Memorium"/' windows/runner/main.cpp || true
+  # MSVC 14.52 (VS2026, runner windows-latest atual) recusa /await +
+  # <experimental/coroutine> (STL1011), que o local_auth_windows ainda usa.
+  if ! grep -q "_SILENCE_EXPERIMENTAL_COROUTINE" windows/CMakeLists.txt; then
+    printf '\nadd_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)\n' >> windows/CMakeLists.txt
+  fi
 fi
 
 if [[ "$PLATFORMS" == *web* ]]; then
